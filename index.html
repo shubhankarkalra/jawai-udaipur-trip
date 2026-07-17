@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jawai & Udaipur — The Rooted Tribe · Trip 02</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --g900: #173404; --g800: #27500A; --g600: #3B6D11;
+  --g400: #639922; --g200: #97C459; --g100: #C0DD97; --g50: #EAF3DE;
+  --s600: #BA7517; --s400: #EF9F27; --s50: #FAEEDA;
+  --e400: #D85A30; --e50: #FAECE7;
+  --parch: #F1EFE8; --stone: #D3D1C7; --ink: #2C2C2A; --gray: #5F5E5A;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--parch); color: var(--ink); line-height: 1.6; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--g900);
+  padding: 100px 24px 80px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 44px, rgba(255,255,255,0.025) 44px, rgba(255,255,255,0.025) 45px),
+    repeating-linear-gradient(90deg, transparent, transparent 44px, rgba(255,255,255,0.025) 44px, rgba(255,255,255,0.025) 45px);
+}
+
+/* Mandala rings */
+.hero-mandala {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--s400); margin-bottom: 16px;
+}
+
+/* Banyan mark */
+.banyan { margin: 0 auto 24px; display: block; }
+
+.hero-title {
+  font-family: 'EB Garamond', serif;
+  font-style: italic; font-size: clamp(48px, 8vw, 80px);
+  color: var(--g50); line-height: 1.1; margin-bottom: 8px;
+}
+
+.hero-title span { color: var(--s400); }
+
+.hero-tagline {
+  font-family: 'EB Garamond', serif;
+  font-style: italic; font-size: clamp(15px, 2.5vw, 20px);
+  color: var(--g200); margin-bottom: 28px;
+}
+
+.hero-rule { width: 56px; height: 3px; background: var(--s600); border-radius: 2px; margin: 0 auto 28px; }
+
+.hero-meta { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+
+.hero-meta-item { font-size: 13px; font-weight: 500; color: var(--g100); display: flex; align-items: center; gap: 6px; }
+.hero-meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--s600); }
+
+.hero-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+
+.pill {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  padding: 6px 14px; border-radius: 99px;
+  border: 1px solid var(--g600); color: var(--g200);
+  background: rgba(39,80,10,0.4);
+}
+
+.btn-primary {
+  display: inline-block; background: var(--g800); color: var(--g50);
+  font-size: 14px; font-weight: 600; padding: 14px 32px;
+  border-radius: 10px; text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+  border: none; cursor: pointer; letter-spacing: 0.02em;
+}
+.btn-primary:hover { background: var(--g600); transform: translateY(-2px); }
+
+/* ── INTRO STRIP ── */
+.intro-strip { background: var(--g800); display: grid; grid-template-columns: repeat(5, 1fr); }
+.intro-item { padding: 18px 12px; text-align: center; border-right: 1px solid var(--g600); }
+.intro-item:last-child { border-right: none; }
+.intro-val { font-size: 14px; font-weight: 600; color: var(--g50); display: block; margin-bottom: 3px; }
+.intro-label { font-size: 10px; color: var(--g400); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── LAYOUT ── */
+.container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 64px 0; }
+.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--s600); margin-bottom: 8px; }
+.section-title { font-family: 'EB Garamond', serif; font-style: italic; font-size: clamp(26px, 4vw, 38px); color: var(--g800); line-height: 1.2; margin-bottom: 8px; }
+.section-rule { width: 48px; height: 3px; background: var(--s600); border-radius: 2px; margin-bottom: 24px; }
+
+/* ── ABOUT ── */
+.about-section { background: white; }
+
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.why-box { border-radius: 12px; padding: 22px; }
+.why-box.green { background: var(--g50); border-left: 4px solid var(--g800); }
+.why-box.saffron { background: var(--s50); border-left: 4px solid var(--s600); }
+.why-box h3 { font-size: 13px; font-weight: 600; color: var(--g800); margin-bottom: 8px; }
+.why-box p { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+/* ── DARK SECTION ── */
+.dark-section { background: var(--g900); }
+
+.dark-section .eyebrow { color: var(--g200); }
+.dark-section .section-title { color: var(--g50); }
+
+/* ── VEHICLE CARD ── */
+.vehicle-card {
+  border: 1px solid var(--g600); border-radius: 16px;
+  overflow: hidden; margin-top: 24px;
+}
+
+.vehicle-header {
+  background: var(--g800); padding: 24px 28px;
+  display: flex; align-items: center; gap: 20px;
+}
+
+.vehicle-icon {
+  width: 64px; height: 64px; border-radius: 12px;
+  background: var(--g600); display: flex; align-items: center;
+  justify-content: center; font-size: 28px; flex-shrink: 0;
+}
+
+.vehicle-name { font-family: 'EB Garamond', serif; font-style: italic; font-size: 26px; color: var(--g50); }
+.vehicle-sub { font-size: 11px; color: var(--s400); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+.features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+
+.feature-item {
+  padding: 16px 20px; border-right: 1px solid var(--g600); border-bottom: 1px solid var(--g600);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+
+.feature-item:nth-child(2n) { border-right: none; }
+.feature-item:nth-last-child(-n+2) { border-bottom: none; }
+
+.feat-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.feat-title { font-size: 13px; font-weight: 600; color: var(--g100); margin-bottom: 2px; }
+.feat-desc { font-size: 12px; color: var(--g400); line-height: 1.5; }
+
+/* ── SAFARI CARD ── */
+.safari-card {
+  border: 1px solid var(--g600); border-radius: 16px;
+  overflow: hidden; margin-top: 24px;
+}
+
+.safari-header {
+  background: var(--g800); padding: 24px 28px;
+  display: flex; align-items: center; gap: 20px;
+}
+
+.safari-icon {
+  width: 64px; height: 64px; border-radius: 12px;
+  background: var(--g600); display: flex; align-items: center;
+  justify-content: center; font-size: 28px; flex-shrink: 0;
+}
+
+.safari-body { padding: 24px 28px; }
+.safari-desc { font-size: 13.5px; color: var(--g200); line-height: 1.7; margin-bottom: 20px; }
+
+.wildlife-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.wildlife-item { background: rgba(39,80,10,0.5); border: 1px solid var(--g600); border-radius: 8px; padding: 12px; text-align: center; }
+.wl-icon { font-size: 22px; margin-bottom: 4px; }
+.wl-name { font-size: 11px; font-weight: 600; color: var(--g50); }
+.wl-note { font-size: 10px; color: var(--g400); margin-top: 2px; }
+
+/* ── ROUTE ── */
+.route-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+.route-item {
+  background: rgba(39,80,10,0.3); border: 1px solid var(--g600);
+  border-radius: 10px; padding: 16px;
+}
+.route-date { font-size: 10px; font-weight: 600; color: var(--s400); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.route-from { font-size: 14px; font-weight: 600; color: var(--g50); }
+.route-to { font-size: 12px; color: var(--g200); margin-top: 2px; }
+.route-time { font-size: 11px; color: var(--g400); margin-top: 6px; }
+
+/* ── DAYS ── */
+.days-section { background: var(--parch); }
+
+.day-block { margin-bottom: 20px; border-radius: 14px; overflow: hidden; border: 1px solid var(--stone); background: white; }
+
+.day-header {
+  background: var(--g800); padding: 16px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.day-num { font-family: 'EB Garamond', serif; font-style: italic; font-size: 22px; color: var(--g50); }
+.day-date { font-size: 11px; color: var(--g200); font-weight: 500; margin-top: 2px; }
+.day-loc { font-size: 10px; color: var(--s400); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-align: right; }
+
+.activity { display: flex; border-bottom: 1px solid var(--parch); }
+.activity:last-child { border-bottom: none; }
+
+.act-time {
+  width: 80px; flex-shrink: 0; padding: 14px 10px;
+  background: var(--g50); font-size: 9px; font-weight: 600;
+  color: var(--s600); letter-spacing: 0.06em; text-transform: uppercase;
+  border-right: 2px solid var(--s600);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+
+.act-content { padding: 14px 18px; flex: 1; }
+.act-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.act-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+.act-badge {
+  display: inline-block; font-size: 10px; font-weight: 500;
+  color: var(--g800); background: var(--g50);
+  padding: 2px 8px; border-radius: 99px; margin-top: 6px;
+}
+
+/* ── STAYS ── */
+.stays-section { background: white; }
+
+.stays-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+
+.stay-card { border: 1px solid var(--stone); border-radius: 14px; overflow: hidden; }
+
+.stay-color-block {
+  height: 100px; display: flex; align-items: center;
+  justify-content: center; font-size: 40px;
+  position: relative;
+}
+
+.stay-card:first-child .stay-color-block { background: var(--g800); }
+.stay-card:last-child .stay-color-block { background: var(--s600); }
+
+.stay-night-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--s400); color: var(--g900);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 99px;
+}
+
+.stay-body { padding: 18px; }
+.stay-location { font-size: 10px; font-weight: 600; color: var(--s600); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.stay-name { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
+.stay-type { font-size: 12px; color: var(--gray); margin-bottom: 12px; }
+.stay-features { display: flex; flex-wrap: wrap; gap: 6px; }
+.stay-tag { font-size: 10px; font-weight: 500; background: var(--g50); color: var(--g800); padding: 3px 9px; border-radius: 99px; }
+
+/* ── INCLUSIONS ── */
+.inc-section { background: var(--parch); }
+.inc-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+.inc-box { border-radius: 12px; padding: 22px; }
+.inc-box.yes { background: white; border: 1px solid var(--stone); }
+.inc-box.no { background: var(--e50); border: 1px solid #F0997B; }
+.inc-title { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 14px; }
+.inc-title.yes { color: var(--g800); }
+.inc-title.no { color: var(--e400); }
+.inc-list { list-style: none; }
+.inc-list li { font-size: 13px; color: var(--ink); padding: 6px 0; border-bottom: 1px solid var(--stone); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+.inc-list li:last-child { border-bottom: none; }
+
+/* ── PRICING ── */
+.pricing-section { background: var(--g800); padding: 64px 24px; }
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 500px; margin: 28px auto; }
+.price-card { border-radius: 14px; padding: 28px 24px; text-align: center; border: 1px solid var(--g600); }
+.price-card.primary { background: var(--g50); }
+.price-card.secondary { background: var(--s50); }
+.price-label { font-size: 11px; font-weight: 600; color: var(--g600); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+.price-card.secondary .price-label { color: var(--s600); }
+.price-amount { font-family: 'EB Garamond', serif; font-style: italic; font-size: 36px; color: var(--g800); margin-bottom: 4px; }
+.price-per { font-size: 12px; color: var(--gray); }
+.pricing-note { text-align: center; font-size: 13px; color: var(--g200); line-height: 1.7; }
+
+/* ── CTA ── */
+.cta-section { background: var(--g900); padding: 80px 24px; text-align: center; position: relative; overflow: hidden; }
+.cta-section::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 44px, rgba(255,255,255,0.02) 44px, rgba(255,255,255,0.02) 45px), repeating-linear-gradient(90deg, transparent, transparent 44px, rgba(255,255,255,0.02) 44px, rgba(255,255,255,0.02) 45px);
+}
+.cta-content { position: relative; z-index: 1; }
+.cta-title { font-family: 'EB Garamond', serif; font-style: italic; font-size: clamp(28px, 4vw, 44px); color: var(--g50); margin-bottom: 12px; line-height: 1.2; }
+.cta-sub { font-size: 14px; color: var(--g200); margin-bottom: 32px; }
+.cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-outline { display: inline-block; border: 1.5px solid var(--g600); color: var(--g200); font-size: 14px; font-weight: 500; padding: 13px 28px; border-radius: 10px; text-decoration: none; transition: all 0.2s; }
+.btn-outline:hover { border-color: var(--g200); color: var(--g50); }
+
+/* ── FOOTER ── */
+.ground-line { height: 4px; background: var(--s600); }
+footer { background: var(--g900); padding: 20px 24px; text-align: center; }
+footer p { font-size: 12px; color: var(--g600); }
+footer strong { color: var(--g400); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .intro-strip { grid-template-columns: repeat(3, 1fr); }
+  .intro-item:nth-child(4), .intro-item:nth-child(5) { border-top: 1px solid var(--g600); }
+  .why-grid, .stays-grid, .inc-grid, .pricing-grid, .wildlife-grid, .route-grid, .features-grid { grid-template-columns: 1fr; }
+  .feature-item { border-right: none; }
+  .day-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .day-loc { text-align: left; }
+  .hero { padding: 72px 20px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <svg class="hero-mandala" viewBox="0 0 800 600" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.07;pointer-events:none;">
+    <circle cx="400" cy="300" r="280" fill="none" stroke="#97C459" stroke-width="1"/>
+    <circle cx="400" cy="300" r="210" fill="none" stroke="#97C459" stroke-width="1"/>
+    <circle cx="400" cy="300" r="140" fill="none" stroke="#97C459" stroke-width="1"/>
+    <circle cx="400" cy="300" r="70" fill="none" stroke="#97C459" stroke-width="1"/>
+    <line x1="400" y1="20" x2="400" y2="580" stroke="#97C459" stroke-width="0.5"/>
+    <line x1="120" y1="300" x2="680" y2="300" stroke="#97C459" stroke-width="0.5"/>
+    <line x1="202" y1="102" x2="598" y2="498" stroke="#97C459" stroke-width="0.5"/>
+    <line x1="598" y1="102" x2="202" y2="498" stroke="#97C459" stroke-width="0.5"/>
+    <circle cx="400" cy="20" r="4" fill="#BA7517"/>
+    <circle cx="400" cy="580" r="4" fill="#BA7517"/>
+    <circle cx="120" cy="300" r="4" fill="#BA7517"/>
+    <circle cx="680" cy="300" r="4" fill="#BA7517"/>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">The Rooted Tribe · Trip 02</p>
+
+    <!-- Banyan Mark -->
+    <svg class="banyan" width="90" height="78" viewBox="0 0 108 88" fill="none">
+      <line x1="54" y1="8" x2="54" y2="54" stroke="#C0DD97" stroke-width="4" stroke-linecap="round"/>
+      <line x1="54" y1="18" x2="26" y2="44" stroke="#C0DD97" stroke-width="3" stroke-linecap="round"/>
+      <line x1="54" y1="18" x2="82" y2="44" stroke="#C0DD97" stroke-width="3" stroke-linecap="round"/>
+      <line x1="54" y1="30" x2="6" y2="50" stroke="#97C459" stroke-width="2" stroke-linecap="round"/>
+      <line x1="54" y1="30" x2="102" y2="50" stroke="#97C459" stroke-width="2" stroke-linecap="round"/>
+      <line x1="54" y1="40" x2="34" y2="52" stroke="#639922" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="54" y1="40" x2="74" y2="52" stroke="#639922" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="26" y1="44" x2="26" y2="70" stroke="#639922" stroke-width="1.5" stroke-dasharray="3,4"/>
+      <line x1="82" y1="44" x2="82" y2="70" stroke="#639922" stroke-width="1.5" stroke-dasharray="3,4"/>
+      <line x1="6" y1="50" x2="6" y2="70" stroke="#3B6D11" stroke-width="1" stroke-dasharray="2,5"/>
+      <line x1="102" y1="50" x2="102" y2="70" stroke="#3B6D11" stroke-width="1" stroke-dasharray="2,5"/>
+      <line x1="34" y1="52" x2="34" y2="70" stroke="#3B6D11" stroke-width="1" stroke-dasharray="2,5"/>
+      <line x1="74" y1="52" x2="74" y2="70" stroke="#3B6D11" stroke-width="1" stroke-dasharray="2,5"/>
+      <rect x="0" y="70" width="108" height="5" rx="2.5" fill="#EF9F27"/>
+    </svg>
+
+    <h1 class="hero-title">Jawai & <span>Udaipur</span></h1>
+    <p class="hero-tagline">Leopard Country. Lake City. Real Rajasthan.</p>
+    <div class="hero-rule"></div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="dot"></div> 29 July – 2 August 2025</div>
+      <div class="hero-meta-item"><div class="dot"></div> 3 Nights · 4 Days</div>
+      <div class="hero-meta-item"><div class="dot"></div> 8 Boys + 8 Girls</div>
+      <div class="hero-meta-item"><div class="dot"></div> Invite Only</div>
+    </div>
+
+    <div class="hero-pills">
+      <span class="pill">🚐 Private Urbania</span>
+      <span class="pill">🐆 Leopard Safari</span>
+      <span class="pill">🏕️ Luxury Stays</span>
+      <span class="pill">✦ Curated, not packaged</span>
+    </div>
+
+    <a href="#apply" class="btn-primary">Request Your Invite 🌿</a>
+  </div>
+</section>
+
+<!-- ── INTRO STRIP ── -->
+<div class="intro-strip">
+  <div class="intro-item"><span class="intro-val">3 Nights</span><span class="intro-label">4 Days</span></div>
+  <div class="intro-item"><span class="intro-val">16 Travellers</span><span class="intro-label">8 Boys + 8 Girls</span></div>
+  <div class="intro-item"><span class="intro-val">₹16,999</span><span class="intro-label">Triple Sharing</span></div>
+  <div class="intro-item"><span class="intro-val">₹19,999</span><span class="intro-label">Double Sharing</span></div>
+  <div class="intro-item"><span class="intro-val">Screened</span><span class="intro-label">Invite Only</span></div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="section about-section">
+  <div class="container">
+    <p class="eyebrow">The Rooted Tribe</p>
+    <h2 class="section-title">Not your average trip.</h2>
+    <div class="section-rule"></div>
+    <p style="font-size:14px; color:var(--gray); line-height:1.8; max-width:620px; margin-bottom:28px;">
+      Two childhood friends. Ten years finding the India nobody puts on a brochure.
+      Trip 01 — Valley to Bugyaal — sold out. Trip 02 is Jawai and Udaipur.
+      Wild leopards on open granite boulders. An Udaipur that exists underneath the postcard version.
+    </p>
+    <div class="why-grid">
+      <div class="why-box green">
+        <h3>🐆 Why Jawai</h3>
+        <p>The only place on earth where wild leopards live alongside a pastoral community — no reserve walls, no fences. The Rabari and the leopards have coexisted for generations. Most visitors to Rajasthan have never heard of it.</p>
+      </div>
+      <div class="why-box saffron">
+        <h3>🏛️ Why Udaipur</h3>
+        <p>Not the palace. Not the tourist boat. Ancient royal cenotaphs 350 years old that most visitors never find. A craftsmen's village. A ghat at sunrise with nobody else on it. The old city on foot with someone who grew up here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VEHICLE ── -->
+<section class="section dark-section">
+  <div class="container">
+    <p class="eyebrow">Your Transfer</p>
+    <h2 class="section-title">The Urbania Experience</h2>
+    <div class="section-rule"></div>
+    <div class="vehicle-card">
+      <div class="vehicle-header">
+        <div class="vehicle-icon">🚐</div>
+        <div>
+          <div class="vehicle-name">Force Urbania</div>
+          <div class="vehicle-sub">Private · Exclusive · Delhi to Delhi</div>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feat-icon">🪑</div>
+          <div><div class="feat-title">Reclining Seats</div><div class="feat-desc">Fully reclining push-back seats. Arrive in Jawai rested, not exhausted.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon">❄️</div>
+          <div><div class="feat-title">Full AC</div><div class="feat-desc">Climate controlled throughout. Properly cold when Rajasthan reminds you it's summer.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon">✨</div>
+          <div><div class="feat-title">Premium Interiors</div><div class="feat-desc">Ambient lighting. USB charging at every seat. More legroom than you expect.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon">🛣️</div>
+          <div><div class="feat-title">Smooth Ride</div><div class="feat-desc">Suspension built for Indian highways. Every pothole handled without drama.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon">🔒</div>
+          <div><div class="feat-title">Exclusively Yours</div><div class="feat-desc">Nobody else gets in. Private for your group — Delhi to Jawai to Udaipur to Delhi.</div></div>
+        </div>
+        <div class="feature-item">
+          <div class="feat-icon">🌙</div>
+          <div><div class="feat-title">Overnight Journey</div><div class="feat-desc">Depart Delhi 9 PM. Arrive Jawai by morning. The trip begins the moment you board.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Route -->
+    <div style="margin-top:28px;">
+      <p class="eyebrow" style="color:var(--g200); margin-bottom:14px;">The Route</p>
+      <div class="route-grid">
+        <div class="route-item">
+          <div class="route-date">Day 0 · 29 July, 9 PM</div>
+          <div class="route-from">Delhi → Jawai</div>
+          <div class="route-time">~8–9 hours overnight</div>
+        </div>
+        <div class="route-item">
+          <div class="route-date">Day 2 · 31 July, Morning</div>
+          <div class="route-from">Jawai → Udaipur</div>
+          <div class="route-time">~3 hours scenic drive</div>
+        </div>
+        <div class="route-item">
+          <div class="route-date">Day 4 · 2 August, Morning</div>
+          <div class="route-from">Udaipur → Delhi</div>
+          <div class="route-time">Arrive Delhi late night</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAFARI ── -->
+<section class="section dark-section" style="padding-top:0;">
+  <div class="container">
+    <p class="eyebrow">The Safari</p>
+    <h2 class="section-title">Into Leopard Country</h2>
+    <div class="section-rule"></div>
+    <div class="safari-card">
+      <div class="safari-header">
+        <div class="safari-icon">🚙</div>
+        <div>
+          <div class="vehicle-name">Open 4x4 Jeep Safari</div>
+          <div class="vehicle-sub">Jawai Granite Hills · Expert Local Tracker</div>
+        </div>
+      </div>
+      <div class="safari-body">
+        <p class="safari-desc">This is not a national park safari. Open jeep. No fences. No reserves. A local tracker who has read these hills for decades — who knows every leopard by name, every favourite boulder, every hunting route. The animals live here. You go to see them the way they actually live.</p>
+        <div class="wildlife-grid">
+          <div class="wildlife-item"><div class="wl-icon">🐆</div><div class="wl-name">Leopards</div><div class="wl-note">On open granite boulders</div></div>
+          <div class="wildlife-item"><div class="wl-icon">🐊</div><div class="wl-name">Crocodiles</div><div class="wl-note">In the Bandh shallows</div></div>
+          <div class="wildlife-item"><div class="wl-icon">🦅</div><div class="wl-name">Birds</div><div class="wl-note">Flamingos, cranes, raptors</div></div>
+          <div class="wildlife-item"><div class="wl-icon">🐺</div><div class="wl-name">Wolves</div><div class="wl-note">Spotted after dusk</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ITINERARY ── -->
+<section class="section days-section">
+  <div class="container">
+    <p class="eyebrow">Day by Day</p>
+    <h2 class="section-title">The Itinerary</h2>
+    <div class="section-rule"></div>
+
+    <!-- Day 0 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div><div class="day-num">Day 0</div><div class="day-date">29 July 2025 · Tuesday</div></div>
+        <div class="day-loc">New Delhi → Jawai</div>
+      </div>
+      <div class="activity">
+        <div class="act-time">9:00 PM</div>
+        <div class="act-content">
+          <div class="act-title">Board Private Urbania from Delhi</div>
+          <div class="act-desc">Your tribe starts here. Strangers on a bus, friends by morning. Overnight journey to Jawai in your private Force Urbania — reclining seats, full AC, exclusively yours.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day 1 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div><div class="day-num">Day 1</div><div class="day-date">30 July 2025 · Wednesday</div></div>
+        <div class="day-loc">Jawai — Leopard Country</div>
+      </div>
+      <div class="activity"><div class="act-time">Morning</div><div class="act-content"><div class="act-title">Arrive Jawai + Check Into Thour Nature Resort</div><div class="act-desc">Pull into Jawai as morning light hits the granite boulders. Luxury tented camp check-in. Freshen up. Let the landscape sink in.</div><span class="act-badge">🍽️ Breakfast included</span></div></div>
+      <div class="activity"><div class="act-time">Afternoon</div><div class="act-content"><div class="act-title">Leopard Safari — Open 4x4 Jeep</div><div class="act-desc">Into the granite hills with your local tracker. No fences. No reserves. Wild leopards on open boulders. Crocodiles in the shallows. The real thing.</div></div></div>
+      <div class="activity"><div class="act-time">Sunset</div><div class="act-content"><div class="act-title">Sunset Chai at the Jawai Bandh</div><div class="act-desc">The water turns orange. Two leopards settle onto their favourite rock. Chai in hand. This is the moment.</div></div></div>
+      <div class="activity"><div class="act-time">Night</div><div class="act-content"><div class="act-title">Dinner & Bonfire at Camp</div><div class="act-desc">Under the stars. No phone signal. Nowhere else to be. The kind of evening that happens when strangers stop being strangers.</div><span class="act-badge">🍽️ Dinner included</span></div></div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div><div class="day-num">Day 2</div><div class="day-date">31 July 2025 · Thursday</div></div>
+        <div class="day-loc">Jawai → Udaipur</div>
+      </div>
+      <div class="activity"><div class="act-time">Morning</div><div class="act-content"><div class="act-title">Breakfast & Checkout from Jawai</div><div class="act-desc">Last morning at camp. Breakfast overlooking the Bandh. One final look at the granite hills.</div><span class="act-badge">🍽️ Breakfast included</span></div></div>
+      <div class="activity"><div class="act-time">Drive</div><div class="act-content"><div class="act-title">Jawai → Udaipur — 3 Hours</div><div class="act-desc">Private Urbania. Open Rajasthan all the way. Arrive Udaipur by early afternoon.</div></div></div>
+      <div class="activity"><div class="act-time">Afternoon</div><div class="act-content"><div class="act-title">Check In + Ahar Cenotaphs</div><div class="act-desc">Heritage hotel check-in. Then — 250 royal cenotaphs, 350 years old, completely uncrowded. Most tourists drive past without stopping. We don't.</div></div></div>
+      <div class="activity"><div class="act-time">Late PM</div><div class="act-content"><div class="act-title">Shilpgram — Craftsmen's Village</div><div class="act-desc">Potters, weavers, block printers working in real time. Buy directly from the makers.</div></div></div>
+      <div class="activity"><div class="act-time">Evening</div><div class="act-content"><div class="act-title">Ambrai Ghat at Sunset</div><div class="act-desc">The City Palace reflecting in Lake Pichola. Chai at the water's edge. No rush.</div></div></div>
+      <div class="activity"><div class="act-time">Night</div><div class="act-content"><div class="act-title">Rajasthani Thali Dinner</div><div class="act-desc">Dal baati churma. Gatte ki sabzi. The real thing.</div><span class="act-badge">🍽️ Dinner included</span></div></div>
+    </div>
+
+    <!-- Day 3 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div><div class="day-num">Day 3</div><div class="day-date">1 August 2025 · Friday</div></div>
+        <div class="day-loc">Hidden Udaipur</div>
+      </div>
+      <div class="activity"><div class="act-time">Sunrise</div><div class="act-content"><div class="act-title">Bahubali Hills</div><div class="act-desc">Short hike before the city wakes. Best panoramic view in Udaipur — Badi Lake below, Aravalli hills on every side. Most visitors never find this.</div></div></div>
+      <div class="activity"><div class="act-time">Morning</div><div class="act-content"><div class="act-title">Breakfast + Badi Lake Walk</div><div class="act-desc">17th century lake. No tourists. Just still water, birdsong, and hills.</div><span class="act-badge">🍽️ Breakfast included</span></div></div>
+      <div class="activity"><div class="act-time">Late AM</div><div class="act-content"><div class="act-title">Gangaur Ghat Heritage Walk</div><div class="act-desc">Ancient havelis, painted doorways, temple courtyards unchanged in 200 years. With a local guide who grew up here.</div></div></div>
+      <div class="activity"><div class="act-time">Afternoon</div><div class="act-content"><div class="act-title">Block Printing Workshop</div><div class="act-desc">Hands-on with a local artisan. You make something. You take it home.</div></div></div>
+      <div class="activity"><div class="act-time">Late PM</div><div class="act-content"><div class="act-title">Fateh Sagar Lake</div><div class="act-desc">Quieter than Pichola. A paddle boat, a chai, hills reflected in still water.</div></div></div>
+      <div class="activity"><div class="act-time">Evening</div><div class="act-content"><div class="act-title">Free Time — Old City</div><div class="act-desc">Bazaars, handmade paper shops, mawa kachori at a place with no signage. No agenda.</div></div></div>
+      <div class="activity"><div class="act-time">Night</div><div class="act-content"><div class="act-title">Final Dinner & Party</div><div class="act-desc">A proper celebration. The last night of a Rooted Tribe journey is always the one nobody planned for.</div><span class="act-badge">🍽️ Dinner included</span></div></div>
+    </div>
+
+    <!-- Day 4 -->
+    <div class="day-block">
+      <div class="day-header">
+        <div><div class="day-num">Day 4</div><div class="day-date">2 August 2025 · Saturday</div></div>
+        <div class="day-loc">Udaipur → Delhi</div>
+      </div>
+      <div class="activity"><div class="act-time">Morning</div><div class="act-content"><div class="act-title">Last Breakfast & Check-Out</div><div class="act-desc">Last Rajasthani breakfast. Pack up. One final look at Udaipur.</div><span class="act-badge">🍽️ Breakfast included</span></div></div>
+      <div class="activity"><div class="act-time">Day</div><div class="act-content"><div class="act-title">Board Urbania for Delhi</div><div class="act-desc">The same group. Completely different from four days ago.</div></div></div>
+      <div class="activity"><div class="act-time">Night</div><div class="act-content"><div class="act-title">Arrive Delhi</div><div class="act-desc">Different from when you left. In the best way.</div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── STAYS ── -->
+<section class="section stays-section">
+  <div class="container">
+    <p class="eyebrow">Where You Stay</p>
+    <h2 class="section-title">The Stays</h2>
+    <div class="section-rule"></div>
+    <div class="stays-grid">
+      <div class="stay-card">
+        <div class="stay-color-block">
+          🏕️
+          <span class="stay-night-badge">Night 1</span>
+        </div>
+        <div class="stay-body">
+          <div class="stay-location">Jawai, Rajasthan</div>
+          <div class="stay-name">Thour Nature Resort</div>
+          <div class="stay-type">Luxury Tented Camp · Wilderness Setting</div>
+          <div class="stay-features">
+            <span class="stay-tag">Wilderness views</span>
+            <span class="stay-tag">Attached bathroom</span>
+            <span class="stay-tag">Hot water</span>
+            <span class="stay-tag">Bonfire area</span>
+            <span class="stay-tag">Meals included</span>
+          </div>
+        </div>
+      </div>
+      <div class="stay-card">
+        <div class="stay-color-block">
+          🏛️
+          <span class="stay-night-badge">Nights 2 & 3</span>
+        </div>
+        <div class="stay-body">
+          <div class="stay-location">Udaipur, Rajasthan</div>
+          <div class="stay-name">Mewar Palace / Araliayas Resort & Spa / SLR</div>
+          <div class="stay-type">Heritage Hotel · Old City Location</div>
+          <div class="stay-features">
+            <span class="stay-tag">Heritage character</span>
+            <span class="stay-tag">Old city location</span>
+            <span class="stay-tag">AC rooms</span>
+            <span class="stay-tag">Breakfast included</span>
+            <span class="stay-tag">Final night dinner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INCLUSIONS ── -->
+<section class="section inc-section">
+  <div class="container">
+    <p class="eyebrow">What's Covered</p>
+    <h2 class="section-title">Inclusions & Exclusions</h2>
+    <div class="section-rule"></div>
+    <div class="inc-grid">
+      <div class="inc-box yes">
+        <div class="inc-title yes">✅ Included</div>
+        <ul class="inc-list">
+          <li>🚐 Private Force Urbania — Delhi to Delhi, both ways</li>
+          <li>🏕️ Thour Nature Resort — 1 night, Jawai</li>
+          <li>🏛️ Heritage Hotel — 2 nights, Udaipur</li>
+          <li>🐆 Leopard safari in open 4x4 jeep with local tracker</li>
+          <li>🎨 Shilpgram craftsmen's village</li>
+          <li>🖨️ Block printing workshop</li>
+          <li>🚶 Gangaur Ghat heritage walk</li>
+          <li>⛵ Fateh Sagar Lake paddle boat</li>
+          <li>🌄 Bahubali Hills sunrise hike</li>
+          <li>🍵 Sunset chai at the Jawai Bandh</li>
+          <li>🍽️ 3 Breakfasts + 3 Dinners</li>
+        </ul>
+      </div>
+      <div class="inc-box no">
+        <div class="inc-title no">❌ Not Included</div>
+        <ul class="inc-list">
+          <li>🍴 Lunch on all days</li>
+          <li>💳 Personal expenses</li>
+          <li>🛡️ Travel insurance</li>
+          <li>📋 Any unlisted experiences</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing-section">
+  <div class="container">
+    <p class="eyebrow" style="color:var(--g200); text-align:center;">Pricing</p>
+    <h2 class="section-title" style="color:var(--g50); text-align:center;">All Inclusive</h2>
+    <div class="section-rule" style="margin:0 auto 8px;"></div>
+    <div class="pricing-grid">
+      <div class="price-card primary">
+        <div class="price-label">Triple Sharing</div>
+        <div class="price-amount">₹16,999</div>
+        <div class="price-per">per person · all inclusive</div>
+      </div>
+      <div class="price-card secondary">
+        <div class="price-label">Double Sharing</div>
+        <div class="price-amount">₹19,999</div>
+        <div class="price-per">per person · all inclusive</div>
+      </div>
+    </div>
+    <p class="pricing-note">Limited spots · Everybody screened · Invite only<br>This is not a package tour. This is a small group of curious people going somewhere most travel brands haven't found yet.</p>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="apply">
+  <div class="cta-content">
+    <p class="eyebrow" style="color:var(--s400); margin-bottom:12px;">Ready?</p>
+    <h2 class="cta-title">Very few spots left.<br>Don't miss this one.</h2>
+    <p class="cta-sub">DM <strong style="color:var(--s400);">TRIBE</strong> on Instagram to request your invite</p>
+    <div class="cta-buttons">
+      <a href="https://instagram.com/therootedtribe.in" target="_blank" class="btn-primary">DM TRIBE on Instagram 🌿</a>
+      <a href="https://therootedtribe.in" target="_blank" class="btn-outline">therootedtribe.in</a>
+    </div>
+  </div>
+</section>
+
+<div class="ground-line"></div>
+<footer>
+  <p><strong>The Rooted Tribe</strong> · @therootedtribe.in · therootedtribe.in · Deeply Rooted. Wildly Curious. 🌿</p>
+</footer>
+
+</body>
+</html>
